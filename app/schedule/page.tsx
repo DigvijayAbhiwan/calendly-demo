@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { useState, useCallback } from "react";
+import { useState, useCallback, Suspense } from "react";
 import CalendlyInline from "@/components/CalendlyInline";
 
 function isValidCalendlyUrl(url: string): boolean {
@@ -16,7 +16,7 @@ function isValidCalendlyUrl(url: string): boolean {
 
 type Status = "idle" | "loading" | "ready" | "error";
 
-export default function SchedulePage() {
+function SchedulePageContent() {
   const params = useSearchParams();
   const router = useRouter();
 
@@ -317,5 +317,13 @@ export default function SchedulePage() {
         </section>
       </div>
     </main>
+  );
+}
+
+export default function SchedulePage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Loading...</div>}>
+      <SchedulePageContent />
+    </Suspense>
   );
 }
