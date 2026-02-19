@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #f5f0e8;
+  --clay: #c4724a;
+  --clay-dark: #a85a35;
+  --ink: #1c1917;
+  --ink-muted: #78716c;
+  --cream: #fdfaf5;
+  --border: #e5ddd0;
+  --success: #4a7c59;
+}
+
+body {
+  background: var(--sand);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  color: var(--ink);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.35s ease both;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
